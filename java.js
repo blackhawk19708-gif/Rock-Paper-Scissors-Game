@@ -6,6 +6,9 @@ humanScore = 0
 computerScore  = 0
 playGame = 5
 const result = document.querySelector(".results")
+const rockButton = document.querySelector("#rockBtn")
+const paperButton = document.querySelector("#paperBtn")
+const scissorsButton = document.querySelector("#scissorsBtn")
 
 
 function getComputerChoice() {
@@ -29,7 +32,10 @@ function getComputerChoice() {
 }
 
 function playRound(humanChoice, computerChoice) {
+    result.innerHTML = ""
     const p = document.createElement("P")
+    p.textContent = ""
+    winScore = 5
 
     if (humanChoice == "Rock" && computerChoice == "Scissors") {
         p.textContent = "You win! Rock beats Scissors."
@@ -61,6 +67,20 @@ function playRound(humanChoice, computerChoice) {
     score.textContent = `Score is User Score: ${humanScore} - Computer Score: ${computerScore}`
     result.appendChild(p)
     result.appendChild(score)
+    const winner = document.createElement("h3")
+    
+
+
+    if (humanScore == winScore) {
+        winner.textContent = "You Win!"
+        humanScore = 0;
+        computerScore = 0;
+    } else if (computerScore == winScore) {
+        winner.textContent = "Computer Wins!"
+        humanScore = 0;
+        computerScore = 0;
+    }
+    result.appendChild(winner)
 }
 
 let humanSelection;
@@ -74,9 +94,7 @@ while (true) {
     playGame -= 1;
 }
 */
-const rockButton = document.querySelector("#rockBtn")
-const paperButton = document.querySelector("#paperBtn")
-const scissorsButton = document.querySelector("#scissorsBtn")
+
 
 rockButton.addEventListener("click", function() {
     computerSelection = getComputerChoice()

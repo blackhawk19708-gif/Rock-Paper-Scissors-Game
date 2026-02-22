@@ -5,6 +5,7 @@
 humanScore = 0
 computerScore  = 0
 playGame = 5
+const result = document.querySelector(".results")
 
 
 function getComputerChoice() {
@@ -27,66 +28,68 @@ function getComputerChoice() {
 
 }
 
-function getHumanChoice() {
-  
-    while (true) {
-
-        userChoice = prompt("Please choose Rock, Paper, or Scissors: ")
-
-        if (userChoice == "Rock") {
-            alert("User has picked Rock.")
-            return userChoice
-        } else if (userChoice == "Paper") {
-            alert("User has picked Paper.")
-            return userChoice
-        } else if (userChoice == "Scissors") {
-            alert("User has picked Scissors.")
-            return userChoice
-        } else {
-            alert("Invalid Choice")     
-        }
-    }
-}
-
 function playRound(humanChoice, computerChoice) {
-
-    alert(`Computer picks ${computerChoice}`)
+    const p = document.createElement("P")
 
     if (humanChoice == "Rock" && computerChoice == "Scissors") {
-        alert("You Win!")
+        p.textContent = "You win! Rock beats Scissors."
         humanScore += 1
     } else if (humanChoice == "Scissors" && computerChoice == "Rock") {
-        alert("Computer Wins!")
+        p.textContent = "Computer wins! Rock beats Scissors."
         computerScore += 1
     } else if (humanChoice == "Paper" && computerChoice == "Rock") {
-        alert("You Win!")
+        p.textContent = "You win! Paper beats Rock."
         humanScore += 1
     } else if (humanChoice == "Rock" && computerChoice == "Paper") {
-        alert("Computer Wins!")
+        p.textContent = "Computer wins! Paper beats Rock."
         computerScore += 1
     } else if (humanChoice == "Scissors" && computerChoice == "Paper") {
-        alert("You Win!")
+        p.textContent = "You win! Scissors beats Paper."
         humanScore += 1
     } else if (humanChoice == "Paper" && computerChoice == "Scissors") {
-        alert("Computer Wins!")
+        p.textContent = "Computer wins! Scissors beats Paper."
         computerScore += 1
     } else if (humanChoice == "Rock" && computerChoice == "Rock") {
-        alert("Tie!")
+        p.textContent = "Tie! Rock can't beat Rock"
     } else if (humanChoice == "Scissors" && computerChoice == "Scissors") {
-        alert("Tie!")
+        p.textContent = "Tie! Scissor can't beat Scissor"
     } else if (humanChoice == "Paper" && computerChoice == "Paper") {
-        alert("Tie!")
+        p.textContent = "Tie! Paper can't beat paper"
     }
 
-    alert(`Score is User Score: ${humanScore} - Computer Score: ${computerScore}`)
+    const score = document.createElement("P")
+    score.textContent = `Score is User Score: ${humanScore} - Computer Score: ${computerScore}`
+    result.appendChild(p)
+    result.appendChild(score)
 }
 
 let humanSelection;
 let computerSelection;
 
-while (playGame > 0) {
+/*
+while (true) {
     humanSelection = getHumanChoice();
     computerSelection = getComputerChoice();
     playRound(humanSelection, computerSelection);
     playGame -= 1;
 }
+*/
+const rockButton = document.querySelector("#rockBtn")
+const paperButton = document.querySelector("#paperBtn")
+const scissorsButton = document.querySelector("#scissorsBtn")
+
+rockButton.addEventListener("click", function() {
+    computerSelection = getComputerChoice()
+    playRound("Rock", computerSelection)
+})
+
+paperButton.addEventListener("click", function() {
+    computerSelection = getComputerChoice()
+    playRound("Paper", computerSelection)
+})
+
+scissorsButton.addEventListener("click", function() {
+    computerSelection = getComputerChoice()
+    playRound("Scissors", computerSelection)
+})
+
